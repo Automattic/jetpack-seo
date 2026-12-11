@@ -7,7 +7,7 @@
 		"php": ">=7.4",
 		"automattic/block-delimiter": "^0.4.4",
 		"automattic/jetpack-admin-ui": "^0.18.0",
-		"automattic/jetpack-connection": "^9.21.4-alpha",
+		"automattic/jetpack-connection": "^9.22.0-alpha",
 		"automattic/jetpack-plans": "^0.16.2",
 		"automattic/jetpack-status": "^7.1.3",
 		"automattic/jetpack-wp-build-polyfills": "^0.8.3"
