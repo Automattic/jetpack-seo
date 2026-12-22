@@ -1,39 +1,54 @@
 {
 	"name": "automattic/jetpack-seo",
 	"description": "Jetpack SEO — the visibility command center for WordPress sites in the agentic web.",
-	"type": "jetpack-library",
 	"license": "GPL-2.0-or-later",
+	"type": "jetpack-library",
 	"require": {
 		"php": ">=7.4",
-		"automattic/block-delimiter": "^0.4.4",
-		"automattic/jetpack-admin-ui": "^0.18.3",
-		"automattic/jetpack-connection": "^9.24.0",
-		"automattic/jetpack-plans": "^0.17.0",
-		"automattic/jetpack-status": "^7.1.4",
-		"automattic/jetpack-wp-build-polyfills": "^0.8.5"
+		"automattic/block-delimiter": "^0.4.5-alpha",
+		"automattic/jetpack-admin-ui": "^0.18.4-alpha",
+		"automattic/jetpack-connection": "^9.24.1-alpha",
+		"automattic/jetpack-plans": "^0.17.1-alpha",
+		"automattic/jetpack-status": "^7.1.5-alpha",
+		"automattic/jetpack-wp-build-polyfills": "^0.8.6-alpha"
 	},
 	"require-dev": {
-		"yoast/phpunit-polyfills": "^4.0.0",
-		"automattic/jetpack-changelogger": "^7.0.6",
-		"automattic/phpunit-select-config": "^1.0.12"
+		"automattic/jetpack-changelogger": "^7.0.7-alpha",
+		"automattic/phpunit-select-config": "^1.0.13-alpha",
+		"yoast/phpunit-polyfills": "^4.0.0"
 	},
 	"suggest": {
 		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
 	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
 	"autoload": {
 		"classmap": [
 			"src/"
 		]
 	},
+	"extra": {
+		"branch-alias": {
+			"dev-trunk": "0.18.x-dev"
+		},
+		"changelogger": {
+			"link-template": "https://github.com/Automattic/jetpack-seo/compare/${old}...${new}"
+		},
+		"mirror-repo": "Automattic/jetpack-seo",
+		"textdomain": "jetpack-seo",
+		"version-constants": {
+			"::PACKAGE_VERSION": "src/class-initializer.php"
+		}
+	},
 	"scripts": {
+		"build-development": [
+			"pnpm run build"
+		],
+		"build-production": [
+			"pnpm run build-production"
+		],
 		"phpunit": [
 			"phpunit-select-config phpunit.#.xml.dist --colors=always"
-		],
-		"test-php": [
-			"@composer phpunit"
-		],
-		"test-php-coverage": [
-			"php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
 		],
 		"test-js": [
 			"pnpm run test"
@@ -41,30 +56,15 @@
 		"test-js-coverage": [
 			"pnpm run test-coverage"
 		],
-		"build-development": [
-			"pnpm run build"
+		"test-php": [
+			"@composer phpunit"
 		],
-		"build-production": [
-			"pnpm run build-production"
+		"test-php-coverage": [
+			"php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
 		],
 		"watch": [
 			"Composer\\Config::disableProcessTimeout",
 			"pnpm run watch"
 		]
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
-	"extra": {
-		"mirror-repo": "Automattic/jetpack-seo",
-		"textdomain": "jetpack-seo",
-		"changelogger": {
-			"link-template": "https://github.com/Automattic/jetpack-seo/compare/${old}...${new}"
-		},
-		"branch-alias": {
-			"dev-trunk": "0.18.x-dev"
-		},
-		"version-constants": {
-			"::PACKAGE_VERSION": "src/class-initializer.php"
-		}
 	}
 }
