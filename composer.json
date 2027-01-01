@@ -10,7 +10,7 @@
 		"automattic/jetpack-connection": "^9.25.1-alpha",
 		"automattic/jetpack-plans": "^0.17.2",
 		"automattic/jetpack-status": "^7.1.5",
-		"automattic/jetpack-wp-build-polyfills": "^0.8.6"
+		"automattic/jetpack-wp-build-polyfills": "^0.8.7-alpha"
 	},
 	"require-dev": {
 		"automattic/jetpack-changelogger": "^7.0.7",
